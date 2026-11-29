@@ -48,6 +48,30 @@ function Editar_Proyecto (){
         }
 
         //Test para guardar
+         const validationErrors = []
+
+        if(data.nombre === '') {
+            validationErrors.push('El nombre no puede estar vacio.')
+        }
+
+        if(data.nombre.length > 100) {
+            validationErrors.push('El nombre no puede tener más de 100 caracteres.')
+        }
+
+        if(data.descripcion === '') {
+            validationErrors.push('La descripción no puede estar vacia.')
+        }
+
+        if(data.descripcion > 300) {
+            validationErrors.push('La descripción no puede tener más de 300 caracteres.')
+        }
+
+        if(validationErrors.length > 0) {
+        setErrors(validationErrors)
+        return;
+        }
+
+        setErrors([])
 
         toast.promise(actualizarProyecto(id_proyecto, data, token), {
             loading: 'Editando proyecto...',
@@ -58,6 +82,7 @@ function Editar_Proyecto (){
         })
         .catch(error => {
             console.log('Error al editar proyecto', error)
+            setErrors(error)
         })
     }
 

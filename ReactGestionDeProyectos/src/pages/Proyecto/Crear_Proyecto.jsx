@@ -21,6 +21,30 @@ function Crear_Proyecto() {
         e.preventDefault()
 
         //Test para guardar.
+        const validationErrors = []
+
+        if(formData.nombre === '') {
+            validationErrors.push('El nombre no puede estar vacio.')
+        }
+
+        if(formData.nombre.length > 100) {
+            validationErrors.push('El nombre no puede tener más de 100 caracteres.')
+        }
+
+        if(formData.descripcion === '') {
+            validationErrors.push('La descripción no puede estar vacia.')
+        }
+
+        if(formData.descripcion > 300) {
+            validationErrors.push('La descripción no puede tener más de 300 caracteres.')
+        }
+
+        if(validationErrors.length > 0) {
+        setErrors(validationErrors)
+        return;
+        }
+
+        setErrors([])
 
         toast.promise(crearProyecto(formData, token), {
             loading: 'Creando proyecto...',

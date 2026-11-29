@@ -7,6 +7,7 @@ import MenuProductOwner from "../../Layout/Com_ProductOwner/MenuProductOwner"
 import { toast } from 'react-hot-toast'
 
 function Crear_Sprint () {
+    const token = localStorage.getItem('token')
     const [errors, setErrors] = useState([])
     const [nombre, setNombre] = useState('')
     const [meta, setMeta] = useState('')
@@ -15,34 +16,63 @@ function Crear_Sprint () {
     const {id_proyecto} = useParams()
     const navigate = useNavigate()
 
-        const botonGuardarSprint = (e) => {
-            e.preventDefault()
-
-            const token = localStorage.getItem('token')
-            const data = {
-                nombre, 
-                meta_sprint: meta, 
-                fecha_inicio: fechaInicio, 
-                fecha_fin: fechaFin
-            }
-
-            //Test para guardar
-            
-            toast.promise(crearSprint(data, id_proyecto, token), {
-                loading: 'Creando sprint...',
-                success: 'Sprint creado con éxito.',
-                error: 'No se pudo crear el sprint.'
-            }).then(() => {
-                navigate(`/mostrar_proyecto/${id_proyecto}`)
-            })
-            .catch(error => {
-                console.log('Error al crear sprint', error)
-            })
+    const botonGuardarSprint = (e) => {
+        e.preventDefault()
+        const data = {
+            nombre, 
+            meta_sprint: meta, 
+            fecha_inicio: fechaInicio, 
+            fecha_fin: fechaFin
         }
-    
-        function goBack() {
-        navigate(`/mostrar_proyecto/${id_proyecto}`)
+
+        //Test para guardar
+        const validationErrors = []
+
+        if(data.nombre.length === '') {
+            validationErrors.push('El nombre no puede estar vacio.')
         }
+
+        if(data.nombre.length > 100) {
+            validationErrors.push('El nombre no puede tener más de 100 caracteres.')
+        }
+
+        if(data.meta_sprint.length > 300) {
+            validationErrors.push('La meta del sprint no puede tener de 300 caracteres.')
+        }
+
+        if(data.fecha_inicio > data.fecha_fin) {
+            validationErrors.push('La fecha de inicio no puede ser más tarde que la fecha de fin.')
+        }
+
+        let dateForm = new Date(data.fecha_inicio)
+        let currentData = new Date()
+
+        if(dateForm.setHours(0,0,0,0) < currentData.setHours(0,0,0,0)) {
+            validationErrors.push('La fecha de inicio no puede ser antes del día actual.')
+        }
+
+        if(validationErrors.length > 0) {
+        setErrors(validationErrors)
+        return;
+        }
+
+        setErrors([])
+
+        toast.promise(crearSprint(data, id_proyecto, token), {
+            loading: 'Creando sprint...',
+            success: 'Sprint creado con éxito.',
+            error: 'No se pudo crear el sprint.'
+        }).then(() => {
+            navigate(`/mostrar_proyecto/${id_proyecto}`)
+        })
+        .catch(error => {
+            console.log('Error al crear sprint', error)
+        })
+    }
+
+    function goBack() {
+    navigate(`/mostrar_proyecto/${id_proyecto}`)
+    }
 
     return (
     <div className="min-h-screen bg-blueDark p-2 lg:p-4 flex flex-col font-sans">

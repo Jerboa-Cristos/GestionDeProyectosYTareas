@@ -36,6 +36,32 @@ function Crear_Tarea () {
         }
 
         //Test para guardar
+        const validationErrors = []
+
+        if(data.nombre.length === '') {
+            validationErrors.push('El nombre no puede estar vacio.')
+        }
+
+        if(data.nombre.length > 100) {
+            validationErrors.push('El nombre no puede tener más de 100 caracteres.')
+        }
+
+        if(data.tipo === '') {
+            validationErrors.push('Debe eligir el tipo de tarea.')
+        }
+
+        if(data.descripcion.length > 300) {
+            validationErrors.push('La meta del sprint no puede tener de 300 caracteres.')
+        }
+
+        if(data.id_desarrollador === '') {
+            validationErrors.push('Debe eligir al desarrollador que realizará la tarea.')
+        }
+
+        if(validationErrors.length > 0) {
+        setErrors(validationErrors)
+        return;
+        }
         
         toast.promise(crearTarea(data, id_sprint, token), {
             loading: 'Creando tarea...',
@@ -112,6 +138,7 @@ function Crear_Tarea () {
                             value={tipo}
                             onChange={(e) => setTipo(e.target.value)}
                             className="rounded-md w-full p-1 bg-blueBase focus:ring-2 focus:ring-turquesa focus:outline-none">
+                                <option value={''}></option>
                                 <option value={"Backend"}>Backend</option>
                                 <option value={"Frontend"}>Frontend</option>
                                 <option value={"Diseño"}>Diseño</option>

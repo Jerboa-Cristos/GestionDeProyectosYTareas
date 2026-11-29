@@ -50,6 +50,35 @@ function Editar_Sprint (){
         }
 
         //Test para guardar
+        const validationErrors = []
+
+        if(data.nombre.length === '') {
+            validationErrors.push('El nombre no puede estar vacio.')
+        }
+
+        if(data.nombre.length > 100) {
+            validationErrors.push('El nombre no puede tener más de 100 caracteres.')
+        }
+
+        if(data.meta_sprint.length > 300) {
+            validationErrors.push('La meta del sprint no puede tener de 300 caracteres.')
+        }
+
+        if(data.fecha_inicio > data.fecha_fin) {
+            validationErrors.push('La fecha de inicio no puede ser más tarde que la fecha de fin.')
+        }
+
+        let dateForm = new Date(data.fecha_inicio)
+        let currentData = new Date()
+
+        if(dateForm.setHours(0,0,0,0) < currentData.setHours(0,0,0,0)) {
+            validationErrors.push('La fecha de inicio no puede ser antes del día actual.')
+        }
+
+        if(validationErrors.length > 0) {
+        setErrors(validationErrors)
+        return;
+        }
 
         toast.promise(actualizarSprint(id_proyecto, id_sprint , data, token), {
             loading: 'Actualizando sprint...',

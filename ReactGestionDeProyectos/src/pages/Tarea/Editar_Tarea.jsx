@@ -42,7 +42,6 @@ function Editar_Tarea (){
             toast.error('Error al cargar la tarea')
         })
 
-
         indexDesarrolladores(token)
             .then(respuesta => {
                 setDesarrolladores(respuesta.data)
@@ -59,10 +58,36 @@ function Editar_Tarea (){
     const botonEditarTarea = (e) => {
         e.preventDefault()
         const data = {
-            nombre, descripcion, tipo, estado, id_desarrollador: idDesarrollador
+            nombre, descripcion, tipo, estado, id_desarrollador: idDesarrollador.id
         }
 
         //Test para guardar
+        const validationErrors = []
+
+        if(data.nombre.length === '') {
+            validationErrors.push('El nombre no puede estar vacio.')
+        }
+
+        if(data.nombre.length > 100) {
+            validationErrors.push('El nombre no puede tener más de 100 caracteres.')
+        }
+
+        if(data.tipo === '') {
+            validationErrors.push('Debe eligir el tipo de tarea.')
+        }
+
+        if(data.descripcion.length > 300) {
+            validationErrors.push('La meta del sprint no puede tener de 300 caracteres.')
+        }
+
+        if(data.id_desarrollador === '') {
+            validationErrors.push('Debe eligir al desarrollador que realizará la tarea.')
+        }
+
+        if(validationErrors.length > 0) {
+        setErrors(validationErrors)
+        return;
+        }
         
          toast.promise(actualizarTarea(id_sprint, id_tarea, data, token),{
             loading: 'Editando tarea...',
