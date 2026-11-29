@@ -19,7 +19,7 @@ const MostrarTarea = lazy(() => import('./pages/Desarrollador/MostrarTarea'));
 
 
 //melissa
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 //AUTH
 import Login from './pages/Auth/Login';
 //Administrador
@@ -44,7 +44,6 @@ const Crear_Sprint = lazy(() => import('./pages/Sprint/Crear_Sprint'));
 const Crear_Tarea = lazy(() => import('./pages/Tarea/Crear_Tarea'));
 
 //COMPONENTES QUE REUTILIZAREMOS
-import Menu_Izquierdo from './Layout/Menu/SideMenu';
 const Tablero_Kanban_Product_Owner = lazy(() => import('./pages/Product_Owner/Tablero_Kanban_Product_Owner'));
 const Editar_Tarea = lazy(() => import('./pages/Tarea/Editar_Tarea'));
 const Lista_Sprints = lazy(() => import('./pages/Sprint/Lista_Sprints'));
@@ -56,10 +55,9 @@ function App() {
       <>
         <Toaster position='bottom-right' reverseOrder={false}/>
         <Routes>
-          <Route path='/login' element={<Login/>}/>
+          <Route path='/' element={<Login/>}/>
 
           {/*RUTAS AUTH ADMINISTRADOR */}
-          <Route path='/' element={<AdministradorRegister/>}/>
           <Route path="/administrador_profile" element={<AdministradorProfile/>}/>   
           <Route path="/GestionUsuarios" element={<GestionUsuarios/>}/>
           <Route path="/PerfilUsuario/:rol/:id" element={<PerfilUsuario/>}/>

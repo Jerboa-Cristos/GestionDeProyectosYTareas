@@ -88,10 +88,6 @@ function DesarrolladorLogin () {
     setShowPassword(prev => !prev);
     }
 
-    const goRegister = () => {
-        navigate('/')
-    }
-
     return (
         <div className={`${PantallaAzul} flex items-center justify-center p-4 min-h-screen`}>
              <div className="bg-white p-4 md:p-6 rounded-2xl shadow-xl w-full max-w-100 transition-all">
@@ -171,9 +167,6 @@ function DesarrolladorLogin () {
                 className="w-full flex justify-center items-center h-12 mt-4 rounded-lg text-base font-bold text-white bg-blueDark 
                 hover:bg-blueblue active:scale-[0.98] transition-all shadow-md">Iniciar sesión</button>
             </form>
-            <div className="mt-4 text-center">
-                <button onClick={goRegister} className="text-gray-400 font-bold text-sm hover:underline">Registrarse (para Administradores)</button>
-            </div>
         </div>
     </div>
     )

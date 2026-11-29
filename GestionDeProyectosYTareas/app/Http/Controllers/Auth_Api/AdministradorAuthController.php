@@ -14,33 +14,6 @@ use App\Models\Administrador;
 
 class AdministradorAuthController extends Controller
 {
-    
-    public function registerAdministrador(Request $request ){
-        try{
-            $request->validate([
-                'nombre' => 'required|string|max:40',
-                'email' => 'required|email|unique:administrador,email',
-                'password' => 'required|same:confirmed_password',
-
-            ]);
-
-            $administrador = Administrador::create([
-                'nombre' => $request->nombre,
-                'email' => $request->email,
-                'password' => Hash::make($request->password),
-            ]);
-
-            $input['nombre'] = $administrador->nombre;
-            $input['id'] = $administrador->id;
-            $input['rol'] = 'administrador';
-            $input['token'] = $administrador->createToken('Administrador')->plainTextToken;
-
-            
-            return response()->json($input, 200);
-        }  catch(\Exception $e) {
-            return response()->json(['message'=>'Error al registrar el administrador'], 500);
-        } 
-    }
 
     public function loginAdministrador(Request $request){
         try{

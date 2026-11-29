@@ -26,7 +26,6 @@ Route::get('user', function (Request $request) {
 
 #region ADMINISTRADOR
 //RUTAS AUTENTICACION ADMINISTRADOR
-Route::post('registerAdministrador', [AdministradorAuthController::class, 'registerAdministrador'])->middleware(['auth:sanctum']);
 Route::post('loginAdministrador', [AdministradorAuthController::class,'loginAdministrador']);
 //Middleware
 //Route::get('ruta del navegador', [Controlador::class, 'metodo backend'])->middleware('auth:GUARD_DEL_USUARIO'); //carpeta config/auth.php
