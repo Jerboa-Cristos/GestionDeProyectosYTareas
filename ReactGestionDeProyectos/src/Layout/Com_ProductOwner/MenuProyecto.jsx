@@ -6,6 +6,8 @@ const MenuProyecto = ({proyecto, botonEliminarProyecto}) => {
     const [abrirMenu, setAbrirMenu] = useState(false)
     return (
       <div className="relative bg-blueblue rounded-xl p-5 shadow hover:shadow-md hover:-translate-y-1 transition w-full flex flex-col justify-center">
+        <div className="flex justify-between">
+        <h2 className="font-bold text-white text-xl mb-2">{proyecto.nombre}</h2>
         <button className="p-1 hover:bg-turquesa hover:text-white transition-all rounded"
         onClick={(e) => {
           e.stopPropagation()
@@ -34,8 +36,8 @@ const MenuProyecto = ({proyecto, botonEliminarProyecto}) => {
             </button>
           </div>
         )}
-
-        <h2 className="font-bold text-white text-xl mb-2">{proyecto.nombre}</h2>
+        
+        </div>
         <p className="text-white text-sm mb-4 line-clamp-3">{proyecto.descripcion}</p>
 
         <div className="flex flex-col sm:flex-row gap-3 w-full">

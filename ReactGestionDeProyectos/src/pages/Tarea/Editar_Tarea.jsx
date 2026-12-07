@@ -195,17 +195,17 @@ function Editar_Tarea (){
                         className="rounded-md w-full mt-2 p-1 bg-blueBase focus:ring-2 focus:ring-turquesa focus:outline-none"/>
                     </div>    
 
-                    <div className="flex flex-row justify-between items-center w-full max-w-2xl">
-                        <button onClick={goBack}
-                        className="text-blueDark hover:scale-110 transition-transform p-2"
-                        title="Volver atrás">
-                        <RotateCcw size={40} strokeWidth={2.5} />
-                        </button>
+                    <div className="flex flex-col lg:flex-row justify-between items-center w-full max-w-2xl">
                         <button type='submit'
                         className="w-full lg:w-auto bg-blueBase text-blueDark font-bold px-4 py-3 rounded-xl hover:bg-turquesa 
                                         hover:text-white transition-all flex items-center justify-center gap-2 shadow-lg active:scale-95">
                         <Save size={20}/>
                         Guardar cambios
+                        </button>
+                        <button onClick={goBack}
+                        className="text-blueDark hover:scale-110 transition-transform p-2"
+                        title="Volver atrás">
+                        <RotateCcw size={40} strokeWidth={2.5} />
                         </button>
                     </div>
                 </form>

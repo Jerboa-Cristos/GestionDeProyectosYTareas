@@ -6,7 +6,7 @@ import { eliminarSprint } from '../../services/sprintService'
 function MenuSprint({ sprint, id_proyecto}) {
         const [abrirMenu, setAbrirMenu] = useState(false)
 
-        const abrirCerrarMenu = () => setAbrirMenu(!abrirMenu)
+
 
         const botonEliminarSprint = () => {
             const token = localStorage.getItem('token')
@@ -25,21 +25,30 @@ function MenuSprint({ sprint, id_proyecto}) {
         return (
             <div>
                 <button
-                onClick={abrirCerrarMenu}
-                className="p-1 hover:bg-turquesa hover:text-white transition-all rounded">
+                className="p-1 hover:bg-turquesa hover:text-white transition-all rounded"
+                onClick={(e) => {
+                e.stopPropagation()
+                setAbrirMenu(!abrirMenu)
+                }}>
                     <MoreVertical size={20} className='text-white'/>
                 </button>
 
                 {abrirMenu && (
-                    <div className="rounded text-left z-10 absolute right-0 mt-2 w-36 bg-white border border-BlueDarkDark">
+                    <div className="absolute top-10 right-8 bg-blueBase text-blueDark shadow-lg rounded-md border w-36 z-20">
                         <Link to={`/editar_sprint/${id_proyecto}/${sprint.id}`} 
-                        className="rounded block w-full text-left px-4 py-2 hover:bg-GreenLite">
+                        className="rounded block w-full text-left px-4 py-2 hover:bg-GreenLite"
+                        onClick={() => {
+                        setAbrirMenu(false)
+                        }}>
                             Editar Sprint
                         </Link>
 
                         <button
-                        onClick={botonEliminarSprint}
-                        className="rounded w-full text-left px-4 py-2 hover:bg-red-400 text-BlueDarkDark">
+                        className="rounded w-full text-left px-4 py-2 hover:bg-red-400 text-BlueDarkDark"
+                        onClick={() => {
+                        setAbrirMenu(false)
+                        botonEliminarSprint()
+                        }}>
                             Eliminar
                         </button>
                     </div>

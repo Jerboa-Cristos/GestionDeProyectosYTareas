@@ -24,7 +24,6 @@ import { Route, Routes } from 'react-router-dom';
 import Login from './pages/Auth/Login';
 //Administrador
 const AdministradorProfile = lazy(() => import('./pages/Auth/Administrador/AdministradorProfile'));
-import AdministradorRegister from './pages/Auth/Administrador/AdministradorRegister';
 //Product Owner
 const ProductOwnerDashboard = lazy(() => import('./pages/Product_Owner/ProductOwnerDashboard'));
 const ProductOwnerProfile = lazy(() => import('./pages/Product_Owner/ProductOwnerProfile'));

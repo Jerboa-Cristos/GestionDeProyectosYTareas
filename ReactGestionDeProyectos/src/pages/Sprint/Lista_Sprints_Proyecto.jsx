@@ -16,7 +16,6 @@ function Lista_Sprints_Proyecto() {
     //se usa useParams porque el id viene de la URL
     const {id_proyecto} = useParams() //obtener id de la url
    
-    
     useEffect(() => {
        if (!token) return;
         localStorage.setItem("proyecto_activo", id_proyecto)
@@ -53,12 +52,12 @@ function Lista_Sprints_Proyecto() {
         <div className="flex flex-1 gap-4 overflow-hidden flex-col md:flex-row">
             <MenuProductOwner/> 
             <main className="flex-1 bg-white rounded-xl shadow-lg p-4 sm:p-8 overflow-auto pb-24">
-                <h1 className="text-3xl font-bold text-blueDark uppercase mb-6">{proyectos.nombre}</h1>
-                <h2 className="text-2xl font-bold text-blueDark mb-6">Backlog</h2>
-
-                <div className="flex justify-between items-center mt-4 mb-4">
-                    <h2 className="text-xl font-bold text-blueDark mb-6">Sprints</h2>
-
+                <div className='flex flex-col items-center lg:items-start'>
+                    <h1 className="text-3xl font-bold text-blueDark uppercase mb-6">{proyectos.nombre}</h1>
+                    <h2 className="text-2xl font-bold text-blueDark mb-6">Backlog - Sprints</h2>
+                </div>
+                
+                <div className="flex mb-6">
                     <Link to={`/crear_sprint/${id_proyecto}`}
                     className="w-full lg:w-auto bg-blueBase text-blueDark font-bold px-4 py-3 rounded-xl hover:bg-turquesa 
                                 hover:text-white transition-all flex items-center justify-center gap-2 shadow-lg active:scale-95">

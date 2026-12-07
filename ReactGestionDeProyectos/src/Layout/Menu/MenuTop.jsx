@@ -13,7 +13,7 @@ function MenuTop({rutaPerfil}) {
         localStorage.removeItem('isAuthenticated')
         localStorage.removeItem('nombre_usuario')
         localStorage.removeItem('token')
-        navigate('/login');
+        navigate('/');
     }
 
     const goToProfile = (rutaPerfil) => {

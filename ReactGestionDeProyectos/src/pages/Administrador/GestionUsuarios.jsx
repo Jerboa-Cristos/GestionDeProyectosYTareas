@@ -8,6 +8,7 @@ import Loading from '../../Layout/Loading';
 
 function GestionUsuarios() {
     const token = localStorage.getItem('token');
+    const nombreUsuario = localStorage.getItem('nombre_usuario');
     const [rolFilter, setRolFilter] = useState(null); // Estado para el filtro de rol
     const [users, setUsers] = useState([]);
     const [searchTerm, setSearchTerm] = useState('');
@@ -138,7 +139,7 @@ function GestionUsuarios() {
                                 user.rol
                                 }</span>
                                 <div onClick={(e) => e.stopPropagation()} className="w-1/6 flex justify-end">
-                                <AlertDeleteUser id={user.id} rol={user.rol} token={token} onUserDeleted={() => setUsers(users.filter(u => u.id !== user.id || u.rol !== user.rol))} />
+                                {user.nombre === nombreUsuario ? null : <AlertDeleteUser id={user.id} rol={user.rol} token={token} onUserDeleted={() => setUsers(users.filter(u => u.id !== user.id || u.rol !== user.rol))} />}   
                                 </div>
                             </div>
                        ))}

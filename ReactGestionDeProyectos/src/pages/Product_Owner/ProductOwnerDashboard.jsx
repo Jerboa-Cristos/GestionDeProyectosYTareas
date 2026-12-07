@@ -95,7 +95,7 @@ function ProductOwnerDashboard () {
                                     <ClipboardList className="w-12 h-12 md:w-20 md:h-20" />
                                     <span className="text-xl font-semibold leading-tight">Tareas </span>
                                 </div>
-                                <span className="text-4xl font-bold">{tareas.length}</span>
+                                <span className="text-3xl lg:text-4xl font-bold lg:mr-4">{tareas.length}</span>
                             </button>
                             {/* Tareas Deadline */}
                             <button  
@@ -104,8 +104,8 @@ function ProductOwnerDashboard () {
                                 <Calendar className="w-10 h-10 md:w-16 md:h-16" />
                                 <span className="text-xl font-semibold leading-tight">Tareas Deadline</span>
                             </div>
-                            <span className="text-4xl font-bold mr-4">{tareasDeadline.length}</span>
-                            <AlertCircle className="absolute bottom-4 right-4 text-warningDark bg-white rounded-full" size={30} />
+                            <span className="text-3xl lg:text-4xl font-bold lg:mr-4">{tareasDeadline.length}</span>
+                            <AlertCircle className="absolute bottom-2 right-2 lg:bottom-4 lg:right-4 text-warningDark bg-white rounded-full p-1" size={24} />
                             </button>
                         </div>
 

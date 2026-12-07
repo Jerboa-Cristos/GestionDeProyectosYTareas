@@ -16,6 +16,7 @@ function PerfilUsuario() {
     const [showpassword, setShowPassword] = useState(false);
     const [errors, setErrors] = useState([])
     const [proyectos, setProyecto] = useState()
+    const [nombre, setNombre] = useState('')
     const [formData, setFormData] = useState({
         nombre: '', 
         email: '',
@@ -43,7 +44,7 @@ function PerfilUsuario() {
                 showUsuarios(rol, id, token),
                 mostrarProyectos(token),
                 ]);
-
+                setNombre(resUser.data.nombre)
                 setProyecto(resProyectos.data),
                 setFormData({
                     ...formData,
@@ -146,6 +147,16 @@ const UpdateUsuario = (e) => {
 }
 //#endregion
 
+//#region Función para comprobar si el usuario que se está viendo es el mismo que el logueado
+const sameUser = () => {
+    const nombreUsuario = localStorage.getItem('nombre_usuario');
+    if(nombreUsuario === nombre) {
+        return true;
+    }
+    return false;
+}
+//#endregion
+
 //#region Función para volver al listado de antes
 const volverAtras = () => {
     navigate('/GestionUsuarios');
@@ -236,16 +247,24 @@ if (loading) return <Loading />
 
                 <div className="relative bg-white h-12 flex items-center px-4 gap-4 shadow-sm w-full">
                     <Briefcase className="text-blueDark shrink-0" size={22} />
-                    <select 
-                    name='rol'
-                    value={formData.rol}
-                    onChange={handleChange}
-                    className="w-full bg-transparent appearance-none text-center text-blueDark font-medium text-lg focus:outline-none">
-                        <option value="">Rol del usuario</option>
+                    {sameUser() ? (
+                        <input 
+                            type="text"
+                            value={formData.rol}
+                            className="w-full bg-transparent focus:outline-none text-center text-blueDark font-medium text-lg"
+                            disabled
+                        />
+                    ) : (
+                        <select 
+                            name='rol'
+                            value={formData.rol}
+                            onChange={handleChange}
+                            className="w-full bg-transparent appearance-none text-center text-blueDark font-medium text-lg focus:outline-none">
+                            <option value="">Rol del usuario</option>
                         <option value="Administrador">Administrador</option>
                         <option value="Desarrollador">Desarrollador</option>
                         <option value="ProductOwner">Propietario del Producto</option>
-                    </select>
+                    </select>)}
                     <div className="absolute right-4 top-3 pointer-events-none text-blueDark">
                     <svg className="w-6 h-6 fill-current" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" /></svg>
                     </div>
@@ -292,8 +311,7 @@ if (loading) return <Loading />
             title="Volver atrás">
             <RotateCcw size={40} strokeWidth={2.5} />
             </button>
-
-            <AlertDeleteUser id={id} rol={rol} token={token} onUserDeleted={volverAtras} />
+            {sameUser() ? null : <AlertDeleteUser id={id} rol={rol} token={token} onUserDeleted={volverAtras} />}
         </div>
         </main>
     </div>
