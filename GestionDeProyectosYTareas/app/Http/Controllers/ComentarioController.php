@@ -18,6 +18,10 @@ class ComentarioController extends Controller
     public function guardarComentario(Request $request) {
         $user = auth('desarrollador')->user();
 
+        if(!$user) {
+            $user = auth('product_owner')->user();
+        }
+
         $comentarioNuevo = $request->validate([
             'texto'=>'required|max:300',
             'id_tarea'=>'required|exists:tarea,id',
