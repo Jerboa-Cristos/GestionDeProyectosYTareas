@@ -42,16 +42,8 @@ function Crear_Tarea () {
             validationErrors.push('El nombre no puede estar vacio.')
         }
 
-        if(data.nombre.length > 100) {
-            validationErrors.push('El nombre no puede tener más de 100 caracteres.')
-        }
-
         if(data.tipo === '') {
             validationErrors.push('Debe eligir el tipo de tarea.')
-        }
-
-        if(data.descripcion.length > 300) {
-            validationErrors.push('La meta del sprint no puede tener de 300 caracteres.')
         }
 
         if(data.id_desarrollador === '') {

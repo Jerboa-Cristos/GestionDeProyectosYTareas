@@ -4,6 +4,7 @@ import { Save, RotateCcw } from "lucide-react"
 import MenuTop from "../../Layout/Menu/MenuTop"
 import MenuProductOwner from "../../Layout/Com_ProductOwner/MenuProductOwner"
 import Loading from '../../Layout/Loading';
+import DateInput from "../../Layout/Com_ProductOwner/DateInput"
 import { actualizarSprint, mostrarSprint } from "../../services/sprintService"
 import { toast } from 'react-hot-toast'
 
@@ -29,8 +30,8 @@ function Editar_Sprint (){
             const sprint = respuesta.data
             setNombre(sprint.nombre)
             setMetaSprint(sprint.meta_sprint)
-            setFechaInicio(sprint.fecha_inicio?.split('')[0] || '')
-            setFechaFin(sprint.fecha_fin?.split('')[0] || '')
+            setFechaInicio(DateInput(sprint.fecha_inicio))
+            setFechaFin(DateInput(sprint.fecha_fin))
             toast.success('Sprint cargado con éxito')
         })
         .catch(error => {
@@ -56,23 +57,8 @@ function Editar_Sprint (){
             validationErrors.push('El nombre no puede estar vacio.')
         }
 
-        if(data.nombre.length > 100) {
-            validationErrors.push('El nombre no puede tener más de 100 caracteres.')
-        }
-
-        if(data.meta_sprint.length > 300) {
-            validationErrors.push('La meta del sprint no puede tener de 300 caracteres.')
-        }
-
         if(data.fecha_inicio > data.fecha_fin) {
             validationErrors.push('La fecha de inicio no puede ser más tarde que la fecha de fin.')
-        }
-
-        let dateForm = new Date(data.fecha_inicio)
-        let currentData = new Date()
-
-        if(dateForm.setHours(0,0,0,0) < currentData.setHours(0,0,0,0)) {
-            validationErrors.push('La fecha de inicio no puede ser antes del día actual.')
         }
 
         if(validationErrors.length > 0) {

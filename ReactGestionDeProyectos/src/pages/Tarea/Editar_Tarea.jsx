@@ -4,6 +4,7 @@ import { Save, RotateCcw } from "lucide-react"
 import MenuTop from "../../Layout/Menu/MenuTop"
 import MenuProductOwner from "../../Layout/Com_ProductOwner/MenuProductOwner"
 import Loading from '../../Layout/Loading';
+import DateInput from "../../Layout/Com_ProductOwner/DateInput"
 import { actualizarTarea, mostrarTarea , indexDesarrolladores } from "../../services/tareaService"
 import SeccionComentario from "../../Layout/Com_Comentario/SeccionComentario"
 import { toast } from 'react-hot-toast'
@@ -36,6 +37,7 @@ function Editar_Tarea (){
             setTipo(tarea.tipo)
             setEstado(tarea.estado)
             setIdDesarrollador(tarea.desarrollador)
+            setFechaFin(DateInput(tarea.fecha_fin))
             toast.success('Tarea cargada con éxito')
         }).catch(error => {
             console.log('Error al cargar la tarea', error)
@@ -68,16 +70,8 @@ function Editar_Tarea (){
             validationErrors.push('El nombre no puede estar vacio.')
         }
 
-        if(data.nombre.length > 100) {
-            validationErrors.push('El nombre no puede tener más de 100 caracteres.')
-        }
-
         if(data.tipo === '') {
             validationErrors.push('Debe eligir el tipo de tarea.')
-        }
-
-        if(data.descripcion.length > 300) {
-            validationErrors.push('La meta del sprint no puede tener de 300 caracteres.')
         }
 
         if(data.id_desarrollador === '') {

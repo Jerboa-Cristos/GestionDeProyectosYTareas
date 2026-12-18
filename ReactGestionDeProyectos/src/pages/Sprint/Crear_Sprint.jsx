@@ -32,14 +32,6 @@ function Crear_Sprint () {
             validationErrors.push('El nombre no puede estar vacio.')
         }
 
-        if(data.nombre.length > 100) {
-            validationErrors.push('El nombre no puede tener más de 100 caracteres.')
-        }
-
-        if(data.meta_sprint.length > 300) {
-            validationErrors.push('La meta del sprint no puede tener de 300 caracteres.')
-        }
-
         if(data.fecha_inicio > data.fecha_fin) {
             validationErrors.push('La fecha de inicio no puede ser más tarde que la fecha de fin.')
         }

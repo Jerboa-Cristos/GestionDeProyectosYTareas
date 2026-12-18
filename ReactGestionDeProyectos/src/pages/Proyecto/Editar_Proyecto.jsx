@@ -3,6 +3,7 @@ import { Save , RotateCcw } from "lucide-react"
 import MenuTop from "../../Layout/Menu/MenuTop"
 import MenuProductOwner from "../../Layout/Com_ProductOwner/MenuProductOwner"
 import Loading from '../../Layout/Loading';
+import DateInput from "../../Layout/Com_ProductOwner/DateInput"
 import { useParams, useNavigate } from "react-router-dom"
 import { actualizarProyecto, mostrarProyecto } from "../../services/proyectoService"
 import { toast } from 'react-hot-toast';
@@ -28,7 +29,7 @@ function Editar_Proyecto (){
             const proyecto = respuesta.data
             setNombre(proyecto.nombre)
             setDescripcion(proyecto.descripcion)
-            setFechaFin(proyecto.fecha_fin?.split('T')[0] || '')
+            setFechaFin(DateInput(proyecto.fecha_fin))
         }).catch(error => {
             console.log('Error al cargar el proyecto', error)
             toast.error('No se pudieron cargar los datos del de proyecto.')
@@ -55,16 +56,8 @@ function Editar_Proyecto (){
             validationErrors.push('El nombre no puede estar vacio.')
         }
 
-        if(data.nombre.length > 100) {
-            validationErrors.push('El nombre no puede tener más de 100 caracteres.')
-        }
-
         if(data.descripcion === '') {
             validationErrors.push('La descripción no puede estar vacia.')
-        }
-
-        if(data.descripcion > 300) {
-            validationErrors.push('La descripción no puede tener más de 300 caracteres.')
         }
 
         if(validationErrors.length > 0) {
