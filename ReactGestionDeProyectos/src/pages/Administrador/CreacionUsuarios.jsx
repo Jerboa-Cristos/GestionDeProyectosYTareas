@@ -152,6 +152,9 @@ const GuardarUsuario = async (e) => {
                         placeholder="Nombre apellidos. Máximo 100 caracteres." 
                         className="w-full bg-transparent focus:outline-none text-center italic"
                         />
+                        <p className="text-BlueDarkDark text-sm text-right wrap-break-words">
+                            {formData.nombre.length}/{100}
+                        </p>
                     </div>
 
                     <div className="relative bg-white h-12 flex items-center px-4 gap-4 shadow-sm w-full">

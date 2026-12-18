@@ -122,6 +122,9 @@ function Crear_Tarea () {
                         required
                         placeholder="Nombre de tarea. Máximo 100 caracteres." 
                         />
+                        <p className="text-BlueDarkDark text-sm text-right wrap-break-words">
+                            {nombre.length}/{100}
+                        </p>
 
                         <label className="text-xs lg:text-sm font-bold text-white uppercase ml-1">Descripción</label>
                         <textarea
@@ -131,6 +134,9 @@ function Crear_Tarea () {
                         placeholder="Descripción de tarea. Máximo 300 caracteres."
                         className="rounded-md w-full mt-2 p-1 bg-blueBase focus:ring-2 focus:ring-turquesa focus:outline-none">
                         </textarea>
+                        <p className="text-BlueDarkDark text-sm text-right wrap-break-words">
+                            {descripcion.length}/{300}
+                        </p>
 
                         <div className="grid grid-cols-2 gap-2">
                             <label className="text-xs lg:text-sm font-bold text-white uppercase ml-1">Tipo de tarea</label>

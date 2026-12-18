@@ -122,6 +122,9 @@ function Editar_Proyecto (){
                                 className="rounded-md w-full mt-2 mb-2 p-1 bg-blueBase focus:ring-2 focus:ring-turquesa focus:outline-none"
                                 required
                                 placeholder="Nombre del proyecto. Máximo 100 caracteres."/>
+                            <p className="text-BlueDarkDark text-sm text-right wrap-break-words">
+                                {nombre.length}/{100}
+                            </p>
                         </div>
 
                         <div>
@@ -131,6 +134,9 @@ function Editar_Proyecto (){
                                 onChange={(e) => setDescripcion(e.target.value)} 
                                 className="rounded-md w-full mt-2 mb-2 p-1 bg-blueBase focus:ring-2 focus:ring-turquesa focus:outline-none"
                                 placeholder="Descripción del proyecto. Máximo 300 caracteres"/>
+                            <p className="text-BlueDarkDark text-sm text-right wrap-break-words">
+                                {descripcion.length}/{300}
+                            </p>
                         </div>
 
                         <div>

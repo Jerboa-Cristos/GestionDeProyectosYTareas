@@ -72,8 +72,12 @@ const SeccionComentario = ({idTarea}) => {
                     onChange={handleChange}
                     onFocus={()=>setEscribiendo(true)}
                     onBlur={()=>{if(formData.texto.trim() === '') setEscribiendo(false)}}
+                    maxLength={300}
                     className="w-full bg-white rounded-xl p-4 font-semibold text-blueDark placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-300 min-h-25 resize-none" placeholder='Añadir comentario. Máximo 300 caracteres.'>
                     </textarea>
+                    <p className="text-BlueDarkDark text-sm text-right wrap-break-words">
+                        {formData.texto.length}/{300}
+                    </p>
                     {escribiendo ? (
                         <div className="flex justify-start">
                         <button type='submit' className="w-full lg:w-auto bg-blueBase text-blueDark font-bold px-4 py-3 rounded-xl hover:bg-turquesa 

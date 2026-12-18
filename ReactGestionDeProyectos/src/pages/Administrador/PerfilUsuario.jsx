@@ -200,8 +200,10 @@ if (loading) return <Loading />
                         name="nombre" 
                         className="bg-transparent w-full focus:outline-none text-blueDark text-center font-medium text-lg" 
                         placeholder="Nombre del usuario. Máximo 100 caracteres.">
-                            
                     </input>
+                    <p className="text-BlueDarkDark text-sm text-right wrap-break-words">
+                        {formData.nombre.length}/{100}
+                    </p>
                 </div>
 
                 <div className="bg-white h-12 flex items-center px-4 gap-4 shadow-sm w-full">

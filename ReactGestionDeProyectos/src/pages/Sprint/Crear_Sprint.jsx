@@ -104,6 +104,9 @@ function Crear_Sprint () {
                                 type="text" 
                                 className="rounded-md w-full mt-2 mb-2 p-1 bg-blueBase focus:ring-2 focus:ring-turquesa focus:outline-none"
                                 required placeholder="Título del sprint. Máximo 100 caracteres."/>
+                            <p className="text-BlueDarkDark text-sm text-right wrap-break-words">
+                                {nombre.length}/{100}
+                            </p>
                         </div>
 
                         <div>
@@ -115,6 +118,9 @@ function Crear_Sprint () {
                             placeholder="Finalidad del sprint. Máximo 300 caracteres."
                             className="rounded-md w-full mt-2 mb-2 p-1 bg-blueBase focus:ring-2 focus:ring-turquesa focus:outline-none">
                             </textarea>
+                            <p className="text-BlueDarkDark text-sm text-right wrap-break-words">
+                                {meta.length}/{300}
+                            </p>
                         </div>
 
                         <div>

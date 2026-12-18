@@ -54,11 +54,17 @@ const ElementComentario = ({id, user, text, fecha, onDeleteSuccess, onUpdateSucc
                     </div>
                 </div>
                 {editando ? (
-                    <textarea value={formData.texto}
-                    name='texto'
-                    onChange={handleChange}
-                    className="w-full rounded-lg px-3 py-2 bg-blueBase text-BlueDarkDark font-semibold text-sm leading-tight placeholder-blueDark focus:outline-none min-h-10 resize-y">
-                    </textarea>
+                    <div>
+                        <textarea value={formData.texto}
+                        name='texto'
+                        onChange={handleChange}
+                        maxLength={300}
+                        className="w-full rounded-lg px-3 py-2 bg-blueBase text-BlueDarkDark font-semibold text-sm leading-tight placeholder-blueDark focus:outline-none min-h-10 resize-y">
+                        </textarea>
+                        <p className="text-BlueDarkDark text-sm text-right wrap-break-words">
+                            {formData.texto.length}/{300}
+                        </p>
+                    </div>
                 ) : (
                     <p className="w-full rounded-lg px-3 py-2 bg-blueBase text-BlueDarkDark font-semibold text-sm leading-tight wrap-break-words">
                         {text}

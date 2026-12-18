@@ -129,6 +129,9 @@ function Editar_Sprint (){
                             className="w-full rounded px-3 py-2 mt-1 bg-blueBase border border-BlueBaseDark"
                             required
                             placeholder="Título del sprint. Máximo 100 caracteres."/>
+                            <p className="text-BlueDarkDark text-sm text-right wrap-break-words">
+                                {nombre.length}/{100}
+                            </p>
                         </div>
 
                         <div>
@@ -140,6 +143,9 @@ function Editar_Sprint (){
                             placeholder="Finalidad del sprint. Máximo 300 caracteres."
                             className=" w-full rounded px-3 py-2 mt-1 h-24 bg-blueBase">
                             </textarea>
+                            <p className="text-BlueDarkDark text-sm text-right wrap-break-words">
+                                {meta_sprint.length}/{300}
+                            </p>
                         </div>
                         <div className="mb-2 flex flex-col lg:flex-row justify-between items-left lg:items-center gap-4 pt-2">
                             <label className="text-xs lg:text-sm font-bold text-white uppercase ml-1">Fecha Inicio</label>
