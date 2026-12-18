@@ -11,7 +11,8 @@ function Crear_Proyecto() {
     const [errors, setErrors] = useState([])
     const [formData, setformData] = useState({
         nombre: '',
-        descripcion: '', 
+        descripcion: '',
+        fecha_inicio: new Date().toISOString().split('T')[0],
         fecha_fin: '',
         
     })

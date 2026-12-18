@@ -44,6 +44,7 @@ function Editar_Proyecto (){
         const data = {
             nombre,
             descripcion,
+            fecha_inicio: new Date().toISOString().split('T')[0],
             fecha_fin: fechaFin
         }
 

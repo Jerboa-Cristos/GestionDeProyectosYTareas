@@ -17,6 +17,7 @@ class ProductOwnerController extends Controller
         $validar = $request->validate([
             'nombre' => 'required|string|max:40',
             'descripcion' => 'required|string|max:300',
+            'fecha_inicio' => 'required|date',
             'fecha_fin' => 'nullable|date',
              
         ]);
@@ -43,6 +44,7 @@ class ProductOwnerController extends Controller
         $proyecto->update($request->validate([
             'nombre' => 'required|string|max:40',
             'descripcion' => 'required|string|max:300',
+            'fecha_inicio' => 'required|date',
             'fecha_fin' => 'nullable|date'
         ]));
 
