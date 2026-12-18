@@ -48,7 +48,7 @@ function CreacionUsuarios() {
 const handleChange = (e) => {
     const {name, value} = e.target;
     setFormData(prev => {
-        const newData = {...prev, [name]: value.trim() }
+        const newData = {...prev, [name]: value }
 
         if(name ==='rol' && (value === 'Administrador' || value === 'ProductOwner')){
             newData.proyecto='';
